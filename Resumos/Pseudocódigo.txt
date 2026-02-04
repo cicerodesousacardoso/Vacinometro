@@ -1,0 +1,75 @@
+INICIAR configuração da página do Streamlit:
+    Definir layout como "wide"
+    Definir título da página como "Vacinômetro"
+    Definir estado inicial da barra lateral como "expandido"
+
+DEFINIR base_directory como o caminho para a pasta "Base de Dados"
+
+FUNÇÃO read_csv_files_in_directory(diretório):
+    Obter lista de arquivos CSV no diretório
+    CRIAR uma lista vazia df_list para armazenar os DataFrames
+    
+    PARA cada arquivo CSV na lista:
+        Tentar ler o arquivo usando diferentes codificações (utf-8, latin1, ISO-8859-1, utf-16)
+        SE o arquivo for lido com sucesso:
+            Adicionar uma coluna 'Ano' ao DataFrame com o ano extraído do nome do arquivo
+            Adicionar o DataFrame à lista df_list
+            SAIR do loop de codificação
+        SE houver um erro ao ler o arquivo:
+            Exibir mensagem de erro no Streamlit e parar a execução
+
+    SE nenhum arquivo foi lido:
+        Exibir mensagem de erro no Streamlit e parar a execução
+
+    Retornar a concatenação de todos os DataFrames da lista df_list
+
+LER os dados de imunobiológicos do diretório "Imunobiológicos" usando read_csv_files_in_directory
+REMOVER os números do nome do município na coluna 'Município'
+
+OBTER lista única de municípios e anos dos dados de imunobiológicos
+CRIAR seleção na barra lateral para escolher o município
+CRIAR seleção na barra lateral para escolher o ano
+
+FILTRAR os dados de imunobiológicos com base no município e ano selecionados
+
+EXIBIR o nome do município como título da página
+EXIBIR subtítulo "Quantidade de Vacinas"
+
+DEFINIR lista de colunas de vacinas esperadas
+
+FILTRAR as colunas presentes nos dados filtrados
+SE houver colunas presentes:
+    CONVERTER os dados das colunas para numérico e somar
+    CRIAR um DataFrame vacinas_df com os dados somados
+
+    CRIAR um gráfico de barras (vertical) com os dados de vacinas_df
+    CONFIGURAR o layout do gráfico (cores, tamanhos, fontes)
+    EXIBIR o gráfico no Streamlit
+SENÃO:
+    Exibir mensagem de aviso no Streamlit
+
+PARA cada imunobiológico em uma lista pré-definida:
+    EXIBIR título com o nome do imunobiológico
+    VERIFICAR se o diretório correspondente existe
+    SE o diretório não existir:
+        Exibir mensagem de erro e continuar para o próximo imunobiológico
+
+    LER os dados do diretório correspondente usando read_csv_files_in_directory
+    REMOVER os números do nome do município na coluna 'Município'
+
+    FILTRAR os dados do imunobiológico com base no município e ano selecionados
+
+    EXIBIR subtítulo "Quantidade por Faixa Etária"
+
+    DEFINIR lista de colunas de faixa etária esperadas
+
+    PREENCHER colunas ausentes nos dados filtrados com 0
+    SE houver dados para as faixas etárias:
+        CONVERTER os dados das colunas para numérico e somar
+        CRIAR um DataFrame faixa_etaria_df com os dados somados
+
+        CRIAR um gráfico de barras horizontal com os dados de faixa_etaria_df
+        CONFIGURAR o layout do gráfico (cores, tamanhos, fontes)
+        EXIBIR o gráfico no Streamlit
+    SENÃO:
+        Exibir mensagem de aviso no Streamlit
