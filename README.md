@@ -16,6 +16,24 @@ python -m pip install -r requirements.txt
 python Dash.py
 ```
 
+Ambiente e execução (detalhado)
+
+- Recomendo criar e ativar um virtualenv antes de instalar dependências:
+
+```bash
+python -m venv .venv
+.\.venv\Scripts\activate
+python -m pip install -r requirements.txt
+```
+
+- Para preparar dados brutos (concatenação e normalização mínima), use o script de exemplo:
+
+```bash
+python scripts/prepare_data.py --out data/processed
+```
+
+- `Dash.py` espera encontrar os diretórios `Imunobiológicos/` e `Faixa Etária/` na raiz do repositório.
+
 Estrutura do repositório
 
 - `Dash.py` — entrypoint do dashboard.
@@ -24,6 +42,8 @@ Estrutura do repositório
 - `Imagens/` — imagens usadas no projeto.
 - `Resumos/` — arquivos de documentação e notas (moved from repo root).
 - `.github/copilot-instructions.md` — instruções para agentes AI.
+
+- `scripts/prepare_data.py` — utilitário para concatenar CSVs em `data/processed/` sem sobrescrever originais.
 
 Recomendações importantes
 
