@@ -50,11 +50,4 @@ Recomendações importantes
 - Não modifique os CSVs originais em `Faixa Etária/` e `Imunobiológicos/`. Para transformar dados, crie scripts em `scripts/` e salve saídas em `data/processed/`.
 - Ao adicionar dependências, atualize `requirements.txt`.
 
-Como contribuir
 
-- Abra uma issue descrevendo a mudança.
-- Crie uma branch com nome descritivo e envie PR contra `main`.
-
-Licença
-
-- (adicionar informação de licença se aplicável)
